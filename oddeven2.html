@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Even or Odd Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgba(192, 192, 213, 0.3); /* Blue with 0.3 transparency */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #1c2f3f; /* Light blue box */
+            padding: 50px;
+            border-radius: 18px;
+            border: 3px solid #1d1e1f; /* Highlighted boundary */
+            box-shadow: 0 10px 25px black; /* Black shadow */
+            text-align: center;
+            width: 450px;
+        }
+        h2 {
+            color: #0d47a1;
+            font-size: 28px;
+        }
+        input, button {
+            padding: 14px;
+            margin: 14px 0;
+            font-size: 18px;
+            width: 80%;
+        }
+        button {
+            background-color: #1c405e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #1976d2;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 30px;
+            font-size: 48px; /* Double size */
+        }
+        .even {
+            color: #2e7d32; /* Green for even */
+        }
+        .odd {
+            color: #d32f2f; /* Red for odd */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Even or Odd Checker</h2>
+        <input type="number" id="num" placeholder="Enter a number">
+        <button onclick="checkNumber()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkNumber() {
+            let n = document.getElementById("num").value;
+            let resultElement = document.getElementById("result");
+
+            if (n === "") {
+                resultElement.innerText = "Please enter a number!";
+                resultElement.className = "";
+            } else if (n % 2 === 0) {
+                resultElement.innerText = n + " is Even";
+                resultElement.className = "even";
+            } else {
+                resultElement.innerText = n + " is Odd";
+                resultElement.className = "odd";
+            }
+        }
+    </script>
+</body>
+</html>
+  
